@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digitrova - Premium Digital Assets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <style>
+        :root {
+            --primary-purple: #7c3aed;
+            --dark-bg: #0b0514;
+            --accent-pink: #db2777;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--dark-bg); 
+            color: #f3f4f6;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(124, 58, 237, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(219, 39, 119, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% -20%, #2e1065 0%, #0b0514 80%);
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .main-logo-svg {
+            width: 80px;
+            height: 80px;
+            filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.6));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            border-color: rgba(167, 139, 250, 0.6);
+            box-shadow: 0 30px 60px -12px rgba(124, 58, 237, 0.3);
+            z-index: 10;
+        }
+
+        .glass-card:hover .product-title {
+            color: #a855f7;
+        }
+
+        .product-title {
+            transition: color 0.4s ease;
+        }
+
+        .glass-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-image {
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .purple-btn {
+            background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .purple-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(1);
+        }
+
+        .rainbow-border-active {
+            position: relative;
+            padding: 4px; 
+            background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+            background-size: 400% 400%;
+            animation: rainbow-animation 3s linear infinite;
+            border-radius: 28px 28px 0 0;
+            overflow: hidden;
+        }
+
+        @keyframes rainbow-animation {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .search-container {
+            max-width: 750px;
+            margin: 0 auto 4rem auto;
+            position: relative;
+            z-index: 50;
+            padding: 0 20px;
+        }
+        
+        .search-box-premium {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            padding: 4px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-box-premium:focus-within {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.2), 0 0 0 4px rgba(124, 58, 237, 0.1);
+        }
+
+        .search-wrapper-inner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .search-icon-anim {
+            position: absolute;
+            left: 20px;
+            width: 24px;
+            height: 24px;
+            color: #a855f7;
+            transition: all 0.3s ease;
+        }
+
+        .search-box-premium:focus-within .search-icon-anim {
+            color: #d946ef;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .search-input-premium {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 18px 25px 18px 60px;
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .search-input-premium::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+            transition: opacity 0.3s ease;
+        }
+
+        .search-input-premium:focus::placeholder {
+            opacity: 0.2;
+        }
+
+        .search-input-premium:focus {
+            outline: none;
+        }
+
+        .search-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.2) 0%, transparent 70%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            filter: blur(20px);
+        }
+
+        .search-box-premium:focus-within + .search-glow {
+            opacity: 1;
+        }
+
+        .hero-banner {
+            width: 100%;
+            max-width: 1000px;
+            height: 250px;
+            margin: 0 auto 2rem auto;
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-banner img {
+            width: 100%; height: 100%; object-fit: cover; opacity: 0.5; position: absolute;
+        }
+
+        .typewriter-text {
+            background: linear-gradient(to right, #ffffff, #c084fc, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.5rem; 
+            font-weight: 800;
+            border-right: 3px solid #a855f7; 
+            animation: typing 6s steps(60, end) infinite, blink-caret 0.75s step-end infinite;
+            white-space: nowrap; 
+            overflow: hidden;
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+        }
+        @keyframes typing { 0% { width: 0 } 40% { width: 100% } 80% { width: 100% } 100% { width: 0 } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #a855f7 } }
+
+        .ripple {
+            position: absolute; background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%; transform: scale(0);
+            animation: ripple-animation 0.6s linear; pointer-events: none;
+        }
+        @keyframes ripple-animation { to { transform: scale(4); opacity: 0; } }
+
+        .foreign-comment {
+            border-left: 3px solid #8b5cf6;
+            background: rgba(255, 255, 255, 0.02);
+            height: 100%;
+        }
+
+        #comments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .star-input:hover, .star-input.active {
+            color: #facc15;
+            transform: scale(1.2);
+            transition: all 0.2s ease;
+        }
+
+        /* Read More Custom Style */
+        .read-more-btn {
+            font-size: 0.65rem;
+            color: #a855f7;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-left: 4px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        .read-more-btn:hover {
+            color: #d946ef;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="bg-glow"></div>
+
+    <header class="text-center py-8 mb-8 relative">
+        <div class="hero-banner">
+            <img src="https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=2070&auto=format&fit=crop" alt="Store Banner">
+            <div class="banner-content relative z-10">
+                <div class="typewriter-text">Welcome to Digitrova Digital Store</div>
+            </div>
+        </div>
+
+        <div class="logo-container">
+            <svg class="main-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5L15 25V75L50 95L85 75V25L50 5Z" stroke="url(#logo-grad)" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M30 40L50 30L70 40V60L50 70L30 60V40Z" fill="url(#logo-grad)" fill-opacity="0.8"/>
+                <circle cx="50" cy="50" r="8" fill="white" filter="url(#glow)"/>
+                <defs>
+                    <linearGradient id="logo-grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#a855f7"/>
+                        <stop offset="1" stop-color="#ec4899"/>
+                    </linearGradient>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+            </svg>
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-black mb-2 text-white tracking-tighter">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-500">DIGITROVA</span> STORE
+        </h1>
+        <p class="text-lg md:text-xl text-white/70 font-medium tracking-wide mb-8">
+            Your Trusted Destination for Free Digital Services & Products
+        </p>
+    </header>
+
+    <div class="search-container">
+        <div class="search-box-premium">
+            <div class="search-wrapper-inner">
+                <svg class="search-icon-anim" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input type="text" id="product-search" oninput="handleSearch(this.value)" placeholder="Search for premium digital assets..." class="search-input-premium">
+            </div>
+        </div>
+        <div class="search-glow"></div>
+    </div>
+
+    <main id="main-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 max-w-7xl mx-auto mb-32"></main>
+
+    <!-- Comments Section -->
+    <section class="max-w-7xl mx-auto mb-32 px-4">
+        <div id="comment-section" class="max-w-6xl mx-auto">
+            <div class="glass-card p-8 md:p-12 border border-fuchsia-500/20">
+                <h3 class="text-3xl font-bold text-white mb-12 text-center">🌟 What our global customers say</h3>
+                <div id="comments-grid" class="mb-12"></div>
+                
+                <!-- Aesthetic divider -->
+                <div class="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent my-12"></div>
+                
+                <!-- Add Comment Form -->
+                <div class="max-w-2xl mx-auto">
+                    <h4 class="text-2xl font-bold text-white mb-8 text-center">Add Your Feedback</h4>
+                    <form id="comment-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <input type="text" id="user-name" required class="bg-white/5 border border-white/10 p-4 rounded-2xl text-white outline-none focus:border-purple-500" placeholder="Full Name">
+                            <div class="flex flex-col items-center justify-center bg-white/5 rounded-2xl p-4">
+                                <span class="text-xs text-white/50 mb-2">Rate this product</span>
+                                <div class="flex gap-2" id="star-container">
+                                    <span class="star-input text-2xl cursor-pointer text-gray-600" data-value="1">★</span>
+                                    <span class="star-input text-2xl cursor-pointer text-gray-600" data-value="2">★</span>
+                                    <span class="star-input text-2xl cursor-pointer text-gray-600" data-value="3">★</span>
+                                    <span class="star-input text-2xl cursor-pointer text-gray-600" data-value="4">★</span>
+                                    <span class="star-input text-2xl cursor-pointer text-gray-600" data-value="5">★</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="rating-value" value="0">
+                        </div>
+                        <textarea id="user-comment" required rows="4" class="bg-white/5 border border-white/10 w-full p-4 rounded-2xl text-white outline-none focus:border-purple-500" placeholder="Write your review here..."></textarea>
+                        
+                        <div class="flex justify-center">
+                            <!-- Turnstile widget -->
+                            <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-callback="onTurnstileSuccess"></div>
+                        </div>
+                        
+                        <button type="submit" id="submit-btn" disabled class="purple-btn w-full text-white font-bold py-4 rounded-2xl text-xl">Post Comment</button>
+                    </form>
+                </div>
+
+                <!-- Live Comments Display -->
+                <div id="live-comments-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16 border-t border-white/5 pt-12">
+                    <!-- Live comments will appear here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Enable post button after Turnstile success
+        function onTurnstileSuccess(token) {
+            document.getElementById('submit-btn').disabled = false;
+        }
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'digitrova-store';
+
+        let user = null;
+
+        // Init Auth
+        const initAuth = async () => {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+                await signInAnonymously(auth);
+            }
+        };
+        initAuth();
+
+        onAuthStateChanged(auth, (u) => {
+            user = u;
+            if (user) loadComments();
+        });
+
+        // Load Live Comments
+        function loadComments() {
+            if (!user) return;
+            const commentsRef = collection(db, 'artifacts', appId, 'public', 'data', 'comments');
+            onSnapshot(commentsRef, (snapshot) => {
+                const list = document.getElementById('live-comments-list');
+                list.innerHTML = '';
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const div = document.createElement('div');
+                    div.className = "glass-card p-6 bg-white/5 border-l-3 border-pink-500";
+                    div.innerHTML = `
+                        <div class="flex text-yellow-400 mb-2 text-xs">
+                            ${'★'.repeat(data.rating)}
+                        </div>
+                        <p class="text-white/80 italic text-sm mb-2">"${data.comment}"</p>
+                        <h4 class="text-white text-xs font-bold">- ${data.name}</h4>
+                    `;
+                    list.appendChild(div);
+                });
+            }, (err) => {
+                console.error("Firestore error:", err);
+            });
+        }
+
+        // Submit New Comment
+        document.getElementById('comment-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const rating = parseInt(document.getElementById('rating-value').value);
+            
+            if (rating === 0) {
+                alert("Please select a star rating");
+                return;
+            }
+
+            if (!user) return;
+
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'comments'), {
+                    name: document.getElementById('user-name').value,
+                    comment: document.getElementById('user-comment').value,
+                    rating: rating,
+                    timestamp: serverTimestamp(),
+                    userId: user.uid
+                });
+
+                document.getElementById('comment-form').reset();
+                resetStars();
+                if (window.turnstile) turnstile.reset();
+                document.getElementById('submit-btn').disabled = true;
+            } catch (err) {
+                console.error("Error adding comment:", err);
+            }
+        });
+
+        // Star Control
+        const starsInputs = document.querySelectorAll('.star-input');
+        starsInputs.forEach(star => {
+            star.addEventListener('click', () => {
+                const val = parseInt(star.getAttribute('data-value'));
+                document.getElementById('rating-value').value = val;
+                starsInputs.forEach(s => {
+                    const sVal = parseInt(s.getAttribute('data-value'));
+                    if (sVal <= val) {
+                        s.classList.add('text-yellow-400');
+                        s.classList.add('active');
+                        s.classList.remove('text-gray-600');
+                    } else {
+                        s.classList.remove('text-yellow-400');
+                        s.classList.remove('active');
+                        s.classList.add('text-gray-600');
+                    }
+                });
+            });
+        });
+
+        function resetStars() {
+            starsInputs.forEach(s => {
+                s.classList.remove('text-yellow-400', 'active');
+                s.classList.add('text-gray-600');
+            });
+            document.getElementById('rating-value').value = 0;
+        }
+    </script>
+
+    <script>
+        const CONFIG = {
+            CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTMDYR3F-x6ArlTMv_B2J2lZNlKOEz4Vg_1qo2jj59J_ROvUEZ7meCCTFTz7nkhoBxpBsOuGsthWKqn/pub?output=csv",
+            AD_URL: "https://www.effectivegatecpm.com/m0s57se0k?key=7b60a5118463a7340c58d8f75ba6b6b8",
+            TELEGRAM_BOT_TOKEN: "8780986737:AAEQMpp5YvfQkVTXi1dxBnX6Cpu4F61AI5A",
+            TELEGRAM_CHAT_ID: "8338319157"
+        };
+
+        const staticComments = [
+            { name: "Emily Johnson", country: "USA 🇺🇸", comment: "Amazing quality! The design assets saved me hours of work.", rating: 5 },
+            { name: "Michael Chen", country: "Canada 🇨🇦", comment: "Highly professional files. Easy to use and very creative.", rating: 5 },
+            { name: "Sophie Laurent", country: "France 🇫🇷", comment: "The best digital store I've ever visited. Great support!", rating: 5 },
+            { name: "Lars Nielsen", country: "Denmark 🇩🇰", comment: "Super fast downloads and premium content. 10/10.", rating: 5 },
+            { name: "Elena Rossi", country: "Italy 🇮🇹", comment: "Bellissimo! The attention to detail in these mockups is insane.", rating: 5 },
+            { name: "Hiroshi Tanaka", country: "Japan 🇯🇵", comment: "Excellent resources for my projects. Thank you!", rating: 4 },
+            { name: "David Smith", country: "UK 🇬🇧", comment: "I use these assets for all my client presentations now.", rating: 5 },
+            { name: "Emma Wilson", country: "Australia 🇦🇺", comment: "Incredible value for the price. Love the UI kits.", rating: 5 },
+            { name: "Lucas Silva", country: "Brazil 🇧🇷", comment: "Obrigado! High quality and very modern designs.", rating: 5 },
+            { name: "Anna Müller", country: "Germany 🇩🇪", comment: "Sehr gut. Perfect for branding and social media.", rating: 4 },
+            { name: "Alex Jones", country: "USA 🇺🇸", comment: "Game changer for my freelance career.", rating: 5 },
+            { name: "Oliver Brown", country: "UK 🇬🇧", comment: "Consistently good quality across all categories.", rating: 5 },
+            { name: "Mia Garcia", country: "Spain 🇪🇸", comment: "Muy bueno. The icons are crisp and clean.", rating: 5 },
+            { name: "Liam O'Connor", country: "Ireland 🇮🇪", comment: "Fantastic textures and overlays. Very impressed.", rating: 5 },
+            { name: "Sofia Petrov", country: "Russia 🇷🇺", comment: "Great variety of products. Always find what I need.", rating: 4 },
+            { name: "Noah Williams", country: "USA 🇺🇸", comment: "Clean layouts and easy to customize.", rating: 5 },
+            { name: "Isabella Martinez", country: "Mexico 🇲🇽", comment: "Excelentes recursos digitales. Muy recomendados.", rating: 5 },
+            { name: "Ethan Hunt", country: "Australia 🇦🇺", comment: "The typography sets are brilliant. Love them.", rating: 5 },
+            { name: "Chloe Taylor", country: "Canada 🇨🇦", comment: "Perfect for my startup's marketing materials.", rating: 4 },
+            { name: "Sebastian Koch", country: "Austria 🇦🇹", comment: "High-end assets that elevate any project.", rating: 5 },
+            { name: "Grace Lee", country: "Singapore 🇸🇬", comment: "Sleek and professional. Exactly what I needed.", rating: 5 },
+            { name: "Daniel Evans", country: "New Zealand 🇳🇿", comment: "Great customer service and even better files.", rating: 5 },
+            { name: "Zoe Adams", country: "USA 🇺🇸", comment: "Modern, trendy, and high resolution. Perfect.", rating: 5 },
+            { name: "Ryan Cooper", country: "UK 🇬🇧", comment: "The illustration packs are top tier.", rating: 5 },
+            { name: "Lily White", country: "South Africa 🇿🇦", comment: "Very helpful resources for design students.", rating: 4 },
+            { name: "Aiden Scott", country: "USA 🇺🇸", comment: "I keep coming back for more. Simply the best.", rating: 5 },
+            { name: "Maya Patel", country: "India 🇮🇳", comment: "Versatile and easy to integrate into workflows.", rating: 5 },
+            { name: "Jasper Van Dijk", country: "Netherlands 🇳🇱", comment: "Prachtig! Very aesthetic designs.", rating: 5 },
+            { name: "Amelie Dubois", country: "France 🇫🇷", comment: "C'est magnifique. High-end digital goods.", rating: 5 },
+            { name: "Oscar Wright", country: "UK 🇬🇧", comment: "Excellent value and unique concepts.", rating: 4 },
+            { name: "Ruby Green", country: "Canada 🇨🇦", comment: "The color palettes are so inspiring.", rating: 5 },
+            { name: "Leo King", country: "USA 🇺🇸", comment: "The UI components are very well organized.", rating: 5 },
+            { name: "Ava Moore", country: "Ireland 🇮🇪", comment: "Brilliant mockups for my portfolio.", rating: 5 },
+            { name: "Sander Berg", country: "Norway 🇳🇴", comment: "Quality is consistent every time I download.", rating: 5 },
+            { name: "Elias Santos", country: "Portugal 🇵🇹", comment: "Muito bom. Great for creative professionals.", rating: 5 },
+            { name: "Clara Varga", country: "Hungary 🇭🇺", comment: "Beautifully crafted assets. Highly recommended.", rating: 4 },
+            { name: "Felix Meyer", country: "Switzerland 🇨🇭", comment: "Precision and quality at its best.", rating: 5 },
+            { name: "Ines Gomez", country: "Argentina 🇦🇷", comment: "Excelente calidad y muy facil de usar.", rating: 5 },
+            { name: "Matteo Conti", country: "Italy 🇮🇹", comment: "Ottimo lavoro! Very stylish assets.", rating: 5 },
+            { name: "Eva Svoboda", country: "Czech Republic 🇨🇿", comment: "Great support and premium content.", rating: 4 },
+            { name: "Kasper Holm", country: "Sweden 🇸🇪", comment: "Scandi-style minimalism done right.", rating: 5 },
+            { name: "Lara Croft", country: "USA 🇺🇸", comment: "Adventurous designs that stand out.", rating: 5 },
+            { name: "Thomas Moore", country: "UK 🇬🇧", comment: "Professional standards met perfectly.", rating: 5 },
+            { name: "Nina Ricci", country: "France 🇫🇷", comment: "Elegant and sophisticated assets.", rating: 5 },
+            { name: "Bruno Mars", country: "USA 🇺🇸", comment: "Funk and style in every file.", rating: 4 },
+            { name: "Sia Furler", country: "Australia 🇦🇺", comment: "Unique and artistic digital goods.", rating: 5 },
+            { name: "Hans Zimmer", country: "Germany 🇩🇪", comment: "Cinematic quality in every texture.", rating: 5 },
+            { name: "Adele Blue", country: "UK 🇬🇧", comment: "Deeply emotional and beautiful designs.", rating: 5 },
+            { name: "Billie Eilish", country: "USA 🇺🇸", comment: "Cool, dark, and trendy assets.", rating: 5 },
+            { name: "Zayn Malik", country: "UK 🇬🇧", comment: "Sleek and modern vibes. Love it.", rating: 5 }
+        ];
+
+        async function sendTelegramNotification(productName) {
+            let ipAddress = "Unknown";
+            let country = "Unknown";
+            try {
+                const ipRes = await fetch('https://ipapi.co/json/');
+                const json = await ipRes.json();
+                ipAddress = json.ip || "Unknown";
+                country = json.country_name || "Unknown";
+            } catch (e) { console.log("IP fetch failed"); }
+            const platform = navigator.userAgentData ? navigator.userAgentData.platform : (navigator.platform || "Unknown Device");
+            const message = `🔔 *شخص قام بنقر على الاعلان*\n\n` +
+                            `📦 *المنتج:* ${productName}\n` +
+                            `🌍 *الدول:* ${country}\n` +
+                            `💻 *الجهاز:* ${platform}\n` +
+                            `🌐 *IP:* ${ipAddress}\n` +
+                            `⏰ *الوقت والتاريخ:* ${new Date().toLocaleString('ar-EG')}`;
+            const url = `https://api.telegram.org/bot${CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`;
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: CONFIG.TELEGRAM_CHAT_ID, text: message, parse_mode: 'Markdown' })
+                });
+            } catch (e) { console.error("Telegram error:", e); }
+        }
+
+        async function loadProducts() {
+            try {
+                const response = await fetch(CONFIG.CSV_URL);
+                const csvData = await response.text();
+                const rows = csvData.split(/\r?\n/).slice(1).filter(r => r.trim());
+                const grid = document.getElementById('main-grid');
+                grid.innerHTML = '';
+                rows.forEach((row, idx) => {
+                    const cols = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                    if (cols.length >= 4) {
+                        const product = { 
+                            name: cols[0].replace(/"/g, '').trim(), 
+                            desc: cols[1].replace(/"/g, '').trim(), 
+                            img: cols[2].replace(/"/g, '').trim(), 
+                            link: cols[3].replace(/"/g, '').trim() 
+                        };
+                        const card = document.createElement('div');
+                        card.className = "glass-card product-item flex flex-col cursor-pointer min-h-[550px]";
+                        card.innerHTML = `
+                            <div class="rainbow-border-active aspect-[3/5]">
+                                <img src="${product.img}" class="product-image w-full h-full object-cover rounded-t-[25px]">
+                            </div>
+                            <div class="p-8 flex flex-col flex-grow text-center">
+                                <h3 class="product-title text-xl font-bold text-white mb-3">${product.name}</h3>
+                                <div class="relative mb-6">
+                                    <p id="desc-${idx}" class="text-sm text-white/60 line-clamp-4 overflow-hidden transition-all duration-300">
+                                        ${product.desc}
+                                    </p>
+                                    <span id="btn-${idx}" onclick="event.stopPropagation(); toggleReadMore(${idx})" class="read-more-btn">Read More</span>
+                                </div>
+                                <div class="text-xs font-bold text-fuchsia-400 mb-8 tracking-widest uppercase mt-auto">Premium Asset</div>
+                                <button onclick="event.stopPropagation(); handleDownload('${product.link}', '${product.name}')" class="purple-btn py-4 rounded-xl text-white font-bold text-lg">Get it Free Now</button>
+                            </div>`;
+                        card.onclick = (e) => createRipple(e, card, () => handleDownload(product.link, product.name));
+                        grid.appendChild(card);
+                    }
+                });
+            } catch (e) { console.error(e); }
+        }
+
+        window.toggleReadMore = function(idx) {
+            const p = document.getElementById(`desc-${idx}`);
+            const btn = document.getElementById(`btn-${idx}`);
+            if (p.classList.contains('line-clamp-4')) {
+                p.classList.remove('line-clamp-4');
+                btn.innerText = 'Show Less';
+            } else {
+                p.classList.add('line-clamp-4');
+                btn.innerText = 'Read More';
+            }
+        };
+
+        function initStaticComments() {
+            const grid = document.getElementById('comments-grid');
+            staticComments.forEach(c => {
+                const div = document.createElement('div');
+                div.className = "glass-card p-6 foreign-comment flex flex-col justify-between border-b-2 border-transparent hover:border-purple-500/50";
+                div.innerHTML = `
+                    <div>
+                        <div class="flex text-yellow-400 mb-2 text-[10px]">
+                            ${'★'.repeat(c.rating)}${'☆'.repeat(5-c.rating)}
+                        </div>
+                        <p class="text-white/80 italic text-sm mb-4">"${c.comment}"</p>
+                    </div>
+                    <h4 class="text-purple-400 text-[10px] font-bold uppercase tracking-widest">- ${c.name}, ${c.country}</h4>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        function createRipple(event, element, callback) {
+            const circle = document.createElement("span");
+            const diameter = Math.max(element.clientWidth, element.clientHeight);
+            const rect = element.getBoundingClientRect();
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - rect.left - diameter/2}px`;
+            circle.style.top = `${event.clientY - rect.top - diameter/2}px`;
+            circle.classList.add("ripple");
+            element.appendChild(circle);
+            setTimeout(() => { circle.remove(); if(callback) callback(); }, 500);
+        }
+
+        function handleSearch(val) {
+            const query = val.toLowerCase().trim();
+            document.querySelectorAll('.product-item').forEach(el => {
+                const name = el.querySelector('h3').innerText.toLowerCase();
+                el.style.display = name.includes(query) ? 'flex' : 'none';
+            });
+        }
+
+        async function handleDownload(fileUrl, productName) {
+            sendTelegramNotification(productName);
+            window.open(CONFIG.AD_URL, '_blank');
+            setTimeout(() => { window.location.href = fileUrl; }, 1200);
+        }
+
+        window.onload = () => {
+            loadProducts();
+            initStaticComments();
+        };
+    </script>
+</body>
+</html>
+
